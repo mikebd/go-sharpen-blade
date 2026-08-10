@@ -6,7 +6,8 @@ sharpen_blade_dx_shared_bash_root() {
   local shared_root
 
   shared_root="${MIKEBD_BASH_SCRIPTS_ROOT:-$HOME/src/mikebd/bash/scripts}"
-  if [ ! -f "$shared_root/codex/launcher/launcher-lib.sh" ]; then
+  if [ ! -f "$shared_root/codex/launcher/launcher-lib.sh" ] || \
+    [ ! -f "$shared_root/git/worktree-links.sh" ]; then
     echo "error: shared mikebd/bash-scripts checkout is unavailable: $shared_root" >&2
     echo "hint: set MIKEBD_BASH_SCRIPTS_ROOT to a checkout containing the shared DX scripts" >&2
     return 1

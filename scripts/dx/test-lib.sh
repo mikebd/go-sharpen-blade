@@ -28,6 +28,18 @@ sharpen_blade_dx_test_assert_file_contains() {
   grep -Fq "$text" "$file" || sharpen_blade_dx_test_fail "expected $text in $file"
 }
 
+sharpen_blade_dx_test_assert_symlink() {
+  local link_path="$1"
+  local expected_source="$2"
+  local actual_source
+
+  [ -L "$link_path" ] || sharpen_blade_dx_test_fail "expected symlink: $link_path"
+  actual_source="$(readlink "$link_path")"
+  [ "$actual_source" = "$expected_source" ] || {
+    sharpen_blade_dx_test_fail "symlink source = $actual_source, want $expected_source"
+  }
+}
+
 sharpen_blade_dx_test_setup_fixture() {
   local branch="${1:-feature/test}"
   local target_name="${2:-secondary worktree}"

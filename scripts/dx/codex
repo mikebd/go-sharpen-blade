@@ -7,4 +7,6 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 source "$script_dir/shared-bash.sh"
 shared_root="$(sharpen_blade_dx_shared_bash_root)"
 
-exec "$shared_root/codex/launcher/run.sh" "$@"
+exec "$shared_root/codex/launcher/run.sh" \
+  --prepare "$script_dir/setup-worktree-links.sh" \
+  "$@"

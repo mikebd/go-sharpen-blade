@@ -12,6 +12,12 @@ and export `MIKEBD_BASH_SCRIPTS_ROOT` before invoking a command to use another
 checkout. The shared launcher keeps Codex state in its normal `~/.codex` home
 unless `CODEX_HOME` is configured.
 
+Before Codex runs, the adapter invokes `setup-worktree-links.sh`. Its only
+current rule is to link the primary worktree's `.context` when the target
+worktree does not already have one. Existing files, directories, and symlinks
+are never overwritten. Future link rules must be added explicitly when their
+local-development ownership is known.
+
 Machine-local configuration is an optional Bash-compatible fragment at
 `~/.config/codex/launcher.env`. Copy
 [`launcher.env.example`](launcher.env.example) as a starting point. Set
@@ -41,9 +47,9 @@ scripts/dx/launcher-session.sh fork \
   --target-launcher "$HOME/.local/bin/codex-sharpen-blade-example-2"
 ```
 
-The launcher workflow creates Git worktrees but does not set up worktree links.
-`.context`, environment files, and other local files are intentionally left
-alone until this repository has a concrete link policy.
+The launcher workflow creates Git worktrees and prepares the current `.context`
+link policy. It does not infer or link environment files, service files, or
+other local-development files.
 
 The fork workflow requires `jq` to parse Codex session metadata reliably. The
 launcher adapters support Bash 3.2 on macOS and common GNU/Linux environments.

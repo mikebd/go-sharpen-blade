@@ -18,6 +18,7 @@ for direct_script in \
   launcher-session.sh \
   new-worktree-launcher.sh \
   requirements.sh \
+  setup-worktree-links.sh \
   shared-bash.sh; do
   if grep -E 'declare[[:space:]]+-A|mapfile|readarray' "$sharpen_blade_dx_test_repo_root/scripts/dx/$direct_script" >/dev/null; then
     sharpen_blade_dx_test_fail "$direct_script contains a Bash-4-only construct"

@@ -21,7 +21,7 @@ launcher="$sharpen_blade_dx_test_tmp_root/codex-generated"
   --launcher "$launcher") >"$sharpen_blade_dx_test_tmp_root/new-output"
 sharpen_blade_dx_test_assert_file_contains "$launcher" "default_session_id=''"
 sharpen_blade_dx_test_assert_file_contains "$sharpen_blade_dx_test_tmp_root/new-output" "launcher-session.sh pin"
-[ ! -L "$new_target/.context" ] || sharpen_blade_dx_test_fail "launcher creation created a .context link"
+sharpen_blade_dx_test_assert_symlink "$new_target/.context" "$sharpen_blade_dx_test_primary/.context"
 
 CODEX_BIN="$sharpen_blade_dx_test_fake" CODEX_HOME="$sharpen_blade_dx_test_tmp_root/generated-codex-home" CODEX_LAUNCHER_CONFIG="$sharpen_blade_dx_test_config" \
   "$launcher" -- generated
@@ -34,6 +34,6 @@ fork_launcher="$sharpen_blade_dx_test_tmp_root/codex-fork"
 CODEX_BIN="$sharpen_blade_dx_test_fake" CODEX_HOME="$sharpen_blade_dx_test_tmp_root/generated-codex-home" CODEX_LAUNCHER_CONFIG="$sharpen_blade_dx_test_config" \
   "$sharpen_blade_dx_test_primary/scripts/dx/launcher-session.sh" fork --launcher "$launcher" --target-launcher "$fork_launcher"
 sharpen_blade_dx_test_assert_file_contains "$fork_launcher" "default_session_id=child-123"
-[ ! -L "$new_target/.context" ] || sharpen_blade_dx_test_fail "session lifecycle created a .context link"
+sharpen_blade_dx_test_assert_symlink "$new_target/.context" "$sharpen_blade_dx_test_primary/.context"
 
 echo "PASS: launcher lifecycle tests"
