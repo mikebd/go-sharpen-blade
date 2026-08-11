@@ -10,28 +10,26 @@ func Test_badgeScan(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name         string
-		badges       []badge
-		wantBadge    badge
-		wantPosition int
-		wantFound    bool
+		name       string
+		badges     []badge
+		wantResult result
 	}{
-		{"first", []badge{"A1", "B2", "C3", "A1"}, "A1", 3, true},
-		{"none", []badge{"A1", "B2", "C3"}, "", -1, false},
-		{"empty", []badge{}, "", -1, false},
-		{"multiple_repeats", []badge{"A1", "B2", "B2", "A1"}, "B2", 2, true},
-		{"repeat_at_end", []badge{"X1", "Y2", "Z3", "X1"}, "X1", 3, true},
-		{"consecutive_repeats", []badge{"A1", "A1", "B2", "B2"}, "A1", 1, true},
-		{"found_empty", []badge{"A1", "", "C3", ""}, "", 3, true},
+		{"first", []badge{"A1", "B2", "C3", "A1"}, result{badge: "A1", found: true, firstScanPosition: 0, repeatPosition: 3}},
+		{"no_match", []badge{"A1", "B2", "C3"}, result{firstScanPosition: -1, repeatPosition: -1}},
+		{"nil", nil, result{firstScanPosition: -1, repeatPosition: -1}},
+		{"empty", []badge{}, result{firstScanPosition: -1, repeatPosition: -1}},
+		{"multiple_repeats", []badge{"A1", "B2", "B2", "A1"}, result{badge: "B2", found: true, firstScanPosition: 1, repeatPosition: 2}},
+		{"repeat_at_end", []badge{"X1", "Y2", "Z3", "X1"}, result{badge: "X1", found: true, firstScanPosition: 0, repeatPosition: 3}},
+		{"consecutive_repeats", []badge{"A1", "A1", "B2", "B2"}, result{badge: "A1", found: true, firstScanPosition: 0, repeatPosition: 1}},
+		{"found_empty", []badge{"A1", "", "C3", ""}, result{found: true, firstScanPosition: 1, repeatPosition: 3}},
+		{"case_sensitive", []badge{"A1", "a1", "C3", "A1"}, result{badge: "A1", found: true, firstScanPosition: 0, repeatPosition: 3}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			gotBadge, gotPosition, gotFound := badgeScan(tt.badges)
-			assert.Equal(t, tt.wantBadge, gotBadge, "badgeScan() badge")
-			assert.Equal(t, tt.wantPosition, gotPosition, "badgeScan() position")
-			assert.Equal(t, tt.wantFound, gotFound, "badgeScan() found")
+			gotResult := badgeScan(tt.badges)
+			assert.Equal(t, tt.wantResult, gotResult, "badgeScan() result")
 		})
 	}
 }

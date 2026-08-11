@@ -2,23 +2,33 @@ package badgescan
 
 type badge string
 
-func badgeScan(badges []badge) (badge, int, bool) {
+type result struct {
+	badge             badge
+	found             bool
+	firstScanPosition int // zero-based, -1 if not found
+	repeatPosition    int // zero-based, -1 if not found
+}
+
+var notFound = result{
+	firstScanPosition: -1,
+	repeatPosition:    -1,
+}
+
+func badgeScan(badges []badge) result {
 	if badges == nil || len(badges) < 2 {
-		return "", -1, false
+		return notFound
 	}
 
-	// Set of previously seen badges, exit when scanning a badge that has
-	// previously been seen
-	seenBadges := make(map[badge]struct{})
+	seenBadges := make(map[badge]int)
 
 	for position, scannedBadge := range badges {
-		_, found := seenBadges[scannedBadge]
+		firstScanPosition, found := seenBadges[scannedBadge]
 		if found {
-			return scannedBadge, position, true
+			return result{scannedBadge, true, firstScanPosition, position}
 		}
 
-		seenBadges[scannedBadge] = struct{}{}
+		seenBadges[scannedBadge] = position
 	}
 
-	return "", -1, false
+	return notFound
 }
