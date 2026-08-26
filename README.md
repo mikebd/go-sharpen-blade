@@ -27,10 +27,6 @@ Some packages are only executed as unit tests, others can be run as commands usi
 
 * `go run ./main <args>` - Run the main.go file with the given arguments
 
-Local Codex launcher workflow is documented in
-[`scripts/dx/README.md`](scripts/dx/README.md). It supports creating generated
-launchers for Git worktrees, pinning sessions, and forking pinned sessions.
-
 ## Arguments
 
 | Argument           | Description               |
